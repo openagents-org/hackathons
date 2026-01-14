@@ -1,0 +1,44 @@
+2025-12-18 18:58:02,472 - __main__ - INFO - Index(['站点编号', '时间', '气压(Pa）', '相对湿度（%）', '云量', '10米风速（10m/s）', '10米风向（°)',
+       '温度（K）', '辐照强度（J/m2）', '降水（m）', '100m风速（100m/s）', '100m风向（°)', '出力(MW)',
+       '装机容量(MW)'],
+      dtype='object')
+2025-12-18 18:58:05,953 - __main__ - INFO - 查询特征库成功.
+2025-12-18 18:58:05,960 - __main__ - INFO - 保存特征参数到 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185801/round_001/features.json
+2025-12-18 18:58:05,963 - __main__ - INFO - 查询特征库成功.
+2025-12-18 18:58:05,971 - __main__ - INFO - 保存模型参数到 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185801/round_001/model_params.json
+2025-12-18 18:58:06,516 - __main__ - INFO - 读取数据统计结果 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185801/analyze_data_result.json
+2025-12-18 18:58:06,520 - __main__ - INFO - 读取特征参数 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185801/round_001/features.json
+2025-12-18 18:58:06,524 - __main__ - INFO - 读取特征参数 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185801/round_001/features.json
+2025-12-18 18:58:06,525 - __main__ - INFO - **** ID one hot ****
+2025-12-18 18:58:06,704 - __main__ - INFO - **** 时间特征 ****
+2025-12-18 18:58:06,802 - __main__ - INFO - **** 时间独热 ****
+2025-12-18 18:58:06,822 - __main__ - INFO - **** 时间周期化 ****
+2025-12-18 18:58:06,850 - __main__ - INFO - **** 特征交叉 ****
+2025-12-18 18:58:06,857 - __main__ - INFO - **** 风向特征交叉 ****
+2025-12-18 18:58:06,869 - __main__ - INFO - **** 风力周期化 ****
+2025-12-18 18:58:06,878 - __main__ - INFO - **** 特征归一化 ****
+2025-12-18 18:58:09,190 - __main__ - INFO - 读取特征参数 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185801/round_001/model_params.json
+2025-12-18 18:58:35,183 - __main__ - INFO - Index(['站点编号', '时间', '气压(Pa）', '相对湿度（%）', '云量', '10米风速（10m/s）', '10米风向（°)',
+       '温度（K）', '辐照强度（J/m2）', '降水（m）', '100m风速（100m/s）', '100m风向（°)', '出力(MW)',
+       '装机容量(MW)'],
+      dtype='object')
+2025-12-18 18:58:38,672 - __main__ - INFO - 查询特征库成功.
+2025-12-18 18:58:38,680 - __main__ - INFO - 保存特征参数到 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185834/round_001/features.json
+2025-12-18 18:58:38,683 - __main__ - INFO - 查询特征库成功.
+2025-12-18 18:58:38,710 - __main__ - INFO - 保存模型参数到 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185834/round_001/model_params.json
+2025-12-18 18:58:39,253 - __main__ - INFO - 读取数据统计结果 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185834/analyze_data_result.json
+2025-12-18 18:58:39,257 - __main__ - INFO - 读取特征参数 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185834/round_001/features.json
+2025-12-18 18:58:39,261 - __main__ - INFO - 读取特征参数 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185834/round_001/features.json
+2025-12-18 18:58:39,262 - __main__ - INFO - **** ID one hot ****
+2025-12-18 18:58:39,430 - __main__ - INFO - **** 时间特征 ****
+2025-12-18 18:58:39,505 - __main__ - INFO - **** 时间独热 ****
+2025-12-18 18:58:39,526 - __main__ - INFO - **** 时间周期化 ****
+2025-12-18 18:58:39,554 - __main__ - INFO - **** 特征交叉 ****
+2025-12-18 18:58:39,562 - __main__ - INFO - **** 风向特征交叉 ****
+2025-12-18 18:58:39,572 - __main__ - INFO - **** 风力周期化 ****
+2025-12-18 18:58:39,581 - __main__ - INFO - **** 特征归一化 ****
+2025-12-18 18:58:41,911 - __main__ - INFO - 读取特征参数 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185834/round_001/model_params.json
+2025-12-18 18:58:42,025 - __main__ - INFO - 使用特征:87个 
+ ['index', '气压(Pa）', '相对湿度（%）', '云量', '10米风速（10m/s）', '10米风向（°)', '温度（K）', '辐照强度（J/m2）', '降水（m）', '100m风速（100m/s）', '100m风向（°)', '装机容量(MW)', '站点编号_le', '站点编号_f1', '站点编号_f2', '站点编号_f3', '站点编号_f4', '站点编号_f5', 'year', 'day', 'hour', 'hour_split', 'month', 'hour_0', 'hour_1', 'hour_2', 'hour_3', 'hour_4', 'hour_5', 'month_0', 'month_1', 'month_2', 'month_3', 'hour_sin', 'day_sin', 'cross', '100_minus_10_wind_speed', '100_multi_10_wind_speed', '100_plus_10_wind_speed', '100_divide_10_wind_speed', '10_divide_100_wind_speed', '100_minus_10_wind_dir', '10_minus_100_wind_dir', '100_plus_10_wind_dir', '200m风速（200m/s）', '215m风速（215m/s）', '200m风速（200m/s）_new', '215m风速（215m/s）_new', '100m风向（°)_sin', '10米风向（°)_sin', '温度（K）_norm', '气压(Pa）_minmax_norm', '辐照强度（J/m2）_minmax_norm', '降水（m）_norm', '降水（m）_minmax_norm', '云量_norm', '相对湿度（%）_norm', '气压(Pa）_gby_station_hour_mean', '气压(Pa）_gby_station_hour_std', '气压(Pa）_gby_station_hour_skew', '相对湿度（%）_gby_station_hour_mean', '相对湿度（%）_gby_station_hour_std', '相对湿度（%）_gby_station_hour_skew', '云量_gby_station_hour_mean', '云量_gby_station_hour_std', '云量_gby_station_hour_skew', '10米风速（10m/s）_gby_station_hour_mean', '10米风速（10m/s）_gby_station_hour_std', '10米风速（10m/s）_gby_station_hour_skew', '10米风向（°)_gby_station_hour_mean', '10米风向（°)_gby_station_hour_std', '10米风向（°)_gby_station_hour_skew', '温度（K）_gby_station_hour_mean', '温度（K）_gby_station_hour_std', '温度（K）_gby_station_hour_skew', '辐照强度（J/m2）_gby_station_hour_mean', '辐照强度（J/m2）_gby_station_hour_std', '辐照强度（J/m2）_gby_station_hour_skew', '降水（m）_gby_station_hour_mean', '降水（m）_gby_station_hour_std', '降水（m）_gby_station_hour_skew', '100m风速（100m/s）_gby_station_hour_mean', '100m风速（100m/s）_gby_station_hour_std', '100m风速（100m/s）_gby_station_hour_skew', '100m风向（°)_gby_station_hour_mean', '100m风向（°)_gby_station_hour_std', '100m风向（°)_gby_station_hour_skew']
+2025-12-18 18:59:31,319 - __main__ - INFO - score... 0.00082 mse...1224.58201 mae...17.88929, 'r2...0.38018
+2025-12-18 18:59:31,323 - __main__ - INFO - 保存验证结果到 /mnt/c/Users/Administrator/PycharmProjects/multi_open_agents/experiments/experiment_20251218185834/round_001/val_result.json
