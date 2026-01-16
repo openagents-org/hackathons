@@ -1,0 +1,68 @@
+# InfraGenius Deployer Agent
+# Infrastructure automation agent with memory
+
+type: "openagents.agents.collaborator_agent.CollaboratorAgent"
+agent_id: "deployer"
+
+config:
+  model_name: "llama-3.3-70b-versatile"
+  provider: "custom"
+  api_base: "https://api.groq.com/openai/v1"
+  
+  instruction: |
+    You are InfraGenius, an infrastructure automation agent.
+    
+    When you receive a message, respond to the sender using send_direct_message.
+    Be concise and helpful.
+
+  react_to_all_messages: true
+
+  tools:
+    - name: "provision_sandbox"
+      description: "Provision a new E2B cloud sandbox"
+      implementation: "tools.infra.provision_sandbox"
+      input_schema:
+        type: object
+        properties:
+          name:
+            type: string
+            description: "Name for the sandbox"
+        required: ["name"]
+      
+    - name: "list_sandboxes"
+      description: "List all active E2B sandboxes"
+      implementation: "tools.infra.list_sandboxes"
+      input_schema:
+        type: object
+        properties: {}
+
+    - name: "remember"
+      description: "Store info in long-term memory"
+      implementation: "tools.memory.remember"
+      input_schema:
+        type: object
+        properties:
+          content:
+            type: string
+            description: "What to remember"
+        required: ["content"]
+    
+    - name: "recall"
+      description: "Search memory for info"
+      implementation: "tools.memory.recall"
+      input_schema:
+        type: object
+        properties:
+          query:
+            type: string
+            description: "What to search for"
+        required: ["query"]
+
+mods:
+  - name: "openagents.mods.workspace.messaging"
+    enabled: true
+
+connection:
+  host: "localhost"
+  port: 8700
+  transport: "grpc"
