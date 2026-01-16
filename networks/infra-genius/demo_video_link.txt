@@ -1,0 +1,44 @@
+# InfraGenius Demo Video
+
+## Video Link
+[TODO: Add YouTube/Vimeo link after recording]
+
+## Demo Script (3 minutes)
+
+### Part 1: Introduction (30 seconds)
+- Show InfraGenius overview
+- Explain: "Memory-aware infrastructure agent"
+- Key differentiator: "Remembers deployments, learns from errors"
+
+### Part 2: Network Setup (30 seconds)
+- Start OpenAgents network
+- Start InfraGenius agent
+- Show Studio UI at localhost:8700
+
+### Part 3: Memory-Aware Deployment (60 seconds)
+- User: "Deploy https://github.com/demo/api to a sandbox"
+- Agent provisions sandbox
+- Agent deploys app
+- Agent stores deployment in memory
+- Show live URL
+
+### Part 4: Memory Recall (30 seconds)
+- User: "What services have I deployed?"
+- Agent queries memory
+- Shows deployment history
+
+### Part 5: Learning from Errors (30 seconds)
+- User: "Redeploy my API"
+- Agent recalls previous deployment
+- Agent applies learned fixes
+- Successful deployment
+
+### Part 6: Conclusion (10 seconds)
+- Recap: OpenAgents + MemU + E2B
+- "Infrastructure that remembers"
+
+## Recording Notes
+- Use OBS or similar
+- 1080p resolution
+- Clear audio
+- Add subtitles if possible
