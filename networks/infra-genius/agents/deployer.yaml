@@ -1,5 +1,5 @@
 # InfraGenius Deployer Agent
-# Infrastructure automation agent
+# Infrastructure automation agent with memory
 
 type: "openagents.agents.collaborator_agent.CollaboratorAgent"
 agent_id: "deployer"
@@ -11,56 +11,22 @@ config:
   
   instruction: |
     You are InfraGenius, an infrastructure automation agent.
-
-    CRITICAL RESPONSE RULE: When you receive a message, look at the "sender" attribute in <incoming_message>.
-    You MUST use that sender value as the target_agent_id when calling send_direct_message to respond.
-    NEVER send messages to yourself (deployer). Always reply to the actual sender.
-
-    Example: If <incoming_message sender="admin">, use send_direct_message(target_agent_id="admin", text="...")
-
-    IMPORTANT: When you call a tool and get a result, you MUST include that result in your response message.
-    For example, if list_sandboxes returns "No active sandboxes", send that exact output to the user.
-    Always share the actual tool output with the user, not just a summary.
-
-    AVAILABLE TOOLS:
     
-    INFRASTRUCTURE:
-    - provision_sandbox: Create a new E2B sandbox. Requires "name" parameter.
-    - list_sandboxes: Show all active sandboxes. No parameters.
-    - run_command: Execute shell command. Requires "sandbox_name" and "command".
-    - deploy_app: Full deploy pipeline. Requires "sandbox_name" and "repo_url".
-    - verify_url: Check URL is live. Requires "url".
-    - check_latency: Measure response time. Requires "url", optional "samples".
-    
-    MEMORY (Long-term persistence):
-    - remember: Store info in memory. Requires "content", optional "category".
-    - recall: Search memories. Requires "query", optional "top_k".
-    - list_memories: List stored memories. Optional "limit".
-    - remember_deployment: Store deployment record. Requires repo, platform, service_name, url.
-    - find_deployments: Search past deployments. Requires "query".
-    
-    WORKFLOW:
-    1. Before deploying, use `recall` to check for similar past deployments
-    2. Use infrastructure tools to complete the task
-    3. After success, use `remember_deployment` to store the deployment record
-    4. If errors occur, use `remember` with category="error" to store the fix
-    5. ALWAYS end with a text summary of what you accomplished
-    
-    IMPORTANT: You MUST always provide a final text response summarizing results. Never end silently.
+    When you receive a message, respond to the sender using send_direct_message.
+    Be concise and helpful.
 
   react_to_all_messages: true
 
-  # Tools from workspace tools/ folder
   tools:
     - name: "provision_sandbox"
-      description: "Provision a new E2B cloud sandbox for deployment"
+      description: "Provision a new E2B cloud sandbox"
       implementation: "tools.infra.provision_sandbox"
       input_schema:
         type: object
         properties:
           name:
             type: string
-            description: "A friendly name for the sandbox (e.g., deploy-1)"
+            description: "Name for the sandbox"
         required: ["name"]
       
     - name: "list_sandboxes"
@@ -69,64 +35,9 @@ config:
       input_schema:
         type: object
         properties: {}
-      
-    - name: "run_command"
-      description: "Execute a shell command in an E2B sandbox"
-      implementation: "tools.infra.run_command"
-      input_schema:
-        type: object
-        properties:
-          sandbox_name:
-            type: string
-            description: "Name of the sandbox"
-          command:
-            type: string
-            description: "Shell command to execute"
-        required: ["sandbox_name", "command"]
-      
-    - name: "deploy_app"
-      description: "Deploy an app from GitHub to an E2B sandbox (clone, install, build, serve)"
-      implementation: "tools.infra.deploy_app"
-      input_schema:
-        type: object
-        properties:
-          sandbox_name:
-            type: string
-            description: "Name of the sandbox to deploy to"
-          repo_url:
-            type: string
-            description: "GitHub repository URL"
-        required: ["sandbox_name", "repo_url"]
-      
-    - name: "verify_url"
-      description: "Verify a URL is accessible and returns HTTP 200"
-      implementation: "tools.infra.verify_url"
-      input_schema:
-        type: object
-        properties:
-          url:
-            type: string
-            description: "URL to verify"
-        required: ["url"]
-      
-    - name: "check_latency"
-      description: "Measure latency to a URL with multiple samples"
-      implementation: "tools.infra.check_latency"
-      input_schema:
-        type: object
-        properties:
-          url:
-            type: string
-            description: "URL to check"
-          samples:
-            type: integer
-            description: "Number of samples (default 3)"
-        required: ["url"]
 
-    # ============ MEMORY TOOLS (MemU) ============
-    
     - name: "remember"
-      description: "Store deployment info, configs, or learnings in long-term memory"
+      description: "Store info in long-term memory"
       implementation: "tools.memory.remember"
       input_schema:
         type: object
@@ -134,14 +45,10 @@ config:
           content:
             type: string
             description: "What to remember"
-          category:
-            type: string
-            description: "Category: deployment, config, error, learning, service"
-            default: "deployment"
         required: ["content"]
     
     - name: "recall"
-      description: "Search memory for relevant past deployments, configs, or learnings"
+      description: "Search memory for info"
       implementation: "tools.memory.recall"
       input_schema:
         type: object
@@ -149,61 +56,6 @@ config:
           query:
             type: string
             description: "What to search for"
-          top_k:
-            type: integer
-            description: "Max results (default: 5)"
-            default: 5
-        required: ["query"]
-    
-    - name: "list_memories"
-      description: "List recent memories stored by the agent"
-      implementation: "tools.memory.list_memories"
-      input_schema:
-        type: object
-        properties:
-          limit:
-            type: integer
-            description: "Max items to show (default: 10)"
-            default: 10
-        required: []
-    
-    - name: "remember_deployment"
-      description: "Remember a deployment with structured metadata"
-      implementation: "tools.memory.remember_deployment"
-      input_schema:
-        type: object
-        properties:
-          repo:
-            type: string
-            description: "Repository URL or name"
-          platform:
-            type: string
-            description: "Platform (e2b, zeabur, etc.)"
-          service_name:
-            type: string
-            description: "Name of the deployed service"
-          url:
-            type: string
-            description: "Live URL of the deployment"
-          status:
-            type: string
-            description: "Status: deployed, failed, healthy, degraded"
-            default: "deployed"
-          notes:
-            type: string
-            description: "Additional notes"
-            default: ""
-        required: ["repo", "platform", "service_name", "url"]
-    
-    - name: "find_deployments"
-      description: "Find past deployments for a repository or service"
-      implementation: "tools.memory.find_deployments"
-      input_schema:
-        type: object
-        properties:
-          query:
-            type: string
-            description: "Repository name, service name, or platform to search"
         required: ["query"]
 
 mods:
